@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scientific Calculator</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Segoe UI,sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    }
+
+    .calculator{
+      width:370px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:25px;
+      border-radius:25px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .title{
+      text-align:center;
+      color:white;
+      margin-bottom:20px;
+      font-size:24px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    #display{
+      width:100%;
+      height:80px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      background:#020617;
+      color:#fff;
+      text-align:right;
+      padding:20px;
+      font-size:32px;
+      margin-bottom:20px;
+      box-shadow:inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .buttons{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+    }
+
+    button{
+      height:60px;
+      border:none;
+      border-radius:15px;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+      background:#1e293b;
+      color:white;
+      box-shadow:0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    button:hover{
+      transform:translateY(-3px);
+      background:#334155;
+    }
+
+    .operator{
+      background:#2563eb;
+    }
+
+    .operator:hover{
+      background:#3b82f6;
+    }
+
+    .equal{
+      background:#16a34a;
+    }
+
+    .equal:hover{
+      background:#22c55e;
+    }
+
+    .clear{
+      background:#dc2626;
+    }
+
+    .clear:hover{
+      background:#ef4444;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calculator">
+
+    <div class="title">Scientific Calculator</div>
+
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+
+      <button onclick="append('sin(')">sin</button>
+      <button onclick="append('cos(')">cos</button>
+      <button onclick="append('tan(')">tan</button>
+      <button onclick="append('Math.PI')">π</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+
+      <button onclick="append('log(')">log</button>
+      <button onclick="append('sqrt(')">√</button>
+      <button onclick="append('**')">^</button>
+      <button onclick="append('(')">(</button>
+      <button onclick="append(')')">)</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="operator" onclick="append('/')">÷</button>
+      <button class="operator" onclick="append('*')">×</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="operator" onclick="append('-')">−</button>
+      <button class="operator" onclick="append('+')">+</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+
+      <button style="grid-column:span 5;" onclick="append('0')">0</button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const display = document.getElementById("display");
+
+    function append(value){
+      display.value += value;
+    }
+
+    function clearDisplay(){
+      display.value = "";
+    }
+
+    function calculate(){
+
+      try{
+
+        let expression = display.value;
+
+        expression = expression
+          .replace(/sin\(/g,'Math.sin(')
+          .replace(/cos\(/g,'Math.cos(')
+          .replace(/tan\(/g,'Math.tan(')
+          .replace(/sqrt\(/g,'Math.sqrt(')
+          .replace(/log\(/g,'Math.log10(');
+
+        display.value = eval(expression);
+
+      }
+
+      catch{
+        display.value = "Error";
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
